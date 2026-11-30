@@ -12,3 +12,9 @@ path = "src/main.rs"
 [lib]
 name = "rustos_shell"
 path = "src/lib.rs"
+
+[dependencies]
+# The syscall ABI (numbers, names): the single source of truth
+# (Batch 12). This crate re-exports the numbers instead of
+# defining them.
+rustos-syscall = { path = "../rustos-syscall" }
