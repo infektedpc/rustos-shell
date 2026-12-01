@@ -11,8 +11,8 @@
 /// Syscall numbers, fds, and names — see `rustos-syscall`.
 pub use rustos_syscall::{
     syscall_name, ALL_SYSCALLS, FD_STDERR, FD_STDIN, FD_STDOUT, SYS_CLOSE, SYS_EXIT,
-    SYS_GETPID, SYS_MSG_RECV, SYS_MSG_SEND, SYS_MSG_TRY_RECV, SYS_OPEN, SYS_READ, SYS_SPAWN,
-    SYS_UPTIME, SYS_WAIT, SYS_WRITE, SYS_YIELD,
+    SYS_GETPID, SYS_MSG_RECV, SYS_MSG_SEND, SYS_MSG_TRY_RECV, SYS_OPEN, SYS_PING, SYS_READ,
+    SYS_SPAWN, SYS_UPTIME, SYS_WAIT, SYS_WRITE, SYS_YIELD,
 };
 
 #[cfg(test)]
@@ -35,7 +35,10 @@ mod tests {
         assert_eq!(syscall_name(SYS_UPTIME), "uptime");
         assert_eq!(SYS_UPTIME, 1000);
         assert_eq!(syscall_name(999), "unknown");
-        assert_eq!(ALL_SYSCALLS.len(), 13);
+        // Phase 7 (RISC-V port): ping takes the next slot.
+        assert_eq!(SYS_PING, 1004);
+        assert_eq!(syscall_name(SYS_PING), "ping");
+        assert_eq!(ALL_SYSCALLS.len(), 14);
         assert_eq!(FD_STDOUT, 1);
     }
 }
